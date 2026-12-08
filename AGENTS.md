@@ -17,7 +17,7 @@ npm run test:watch
 node src/index.js -r us-west-2 --print    # run the CLI locally
 ```
 
-There is no build step and no linter configured. The package is pure ESM (`"type": "module"`), so Jest is invoked with `--experimental-vm-modules` and no transform. CI tests on Node 18, 20, 22, and 24.
+There is no build step and no linter configured. The package is pure ESM (`"type": "module"`), so Jest is invoked with `--experimental-vm-modules` and no transform. CI tests on Node 22, 24, and 26.
 
 ## Architecture
 
@@ -32,3 +32,5 @@ Tests use ESM mocking: `jest.unstable_mockModule(...)` must be called **before**
 ## Releases
 
 Releases are fully automated by semantic-release on push to `main`. It bumps the version, updates the changelog, publishes to npm, and creates the GitHub release. Commit messages must follow Conventional Commits (`feat:`, `fix:`, `chore:` …) because they determine the version bump. Do not bump `package.json` versions by hand.
+
+The npm package uses trusted publishing. Its npm settings must authorize the GitHub Actions workflow `release.yml` in `chaseconey/let-me-in` with the `npm publish` action enabled.

@@ -19,9 +19,13 @@ jest.unstable_mockModule("fs", () => ({
 }));
 
 // Mock os and path modules for caching
-jest.unstable_mockModule("os", () => ({
-  homedir: jest.fn(() => "/mock/home"),
-}));
+jest.unstable_mockModule("os", () => {
+  const os = {
+    ...jest.requireActual("node:os"),
+    homedir: jest.fn(() => "/mock/home"),
+  };
+  return { ...os, default: os };
+});
 
 jest.unstable_mockModule("path", () => ({
   join: jest.fn((...parts) => parts.join("/")),
